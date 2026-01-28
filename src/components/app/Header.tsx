@@ -11,6 +11,12 @@ type SearchInputProps = {
     inputClassName: string;
 };
 
+type MobileNavLink = {
+    label: string;
+    to: string;
+    Icon: typeof Bell;
+};
+
 const SearchInput = ({ placeholder, inputClassName }: SearchInputProps) => {
     return (
         <div className="relative group">
@@ -46,6 +52,12 @@ export const Header = () => {
     const displayName = user?.fullName?.split(' ')[0] ?? '';
     const toggleMenu = () => setIsMenuOpen((prev) => !prev);
     const closeMenu = () => setIsMenuOpen(false);
+
+    const mobileNavLinks: MobileNavLink[] = [
+        { label: 'Notifications', to: '/notifications', Icon: Bell },
+        { label: 'Profile', to: profileTo, Icon: User },
+    ];
+    const mobileNavLinkClassName = 'flex items-center gap-3 p-3 rounded-xl hover:bg-secondary-50 font-bold text-secondary-700';
 
     return (
         <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-secondary-100 h-16 flex items-center">
@@ -110,7 +122,7 @@ export const Header = () => {
             </div>
 
             
-            {isMenuOpen && (
+	            {isMenuOpen && (
                 <div className="absolute top-16 left-0 w-full bg-white border-b border-secondary-100 p-4 md:hidden animate-in slide-in-from-top duration-200">
                     <div className="mb-4">
                         <SearchInput
@@ -119,22 +131,12 @@ export const Header = () => {
                         />
                     </div>
                     <div className="space-y-1">
-                        <Link
-                            to="/notifications"
-                            onClick={closeMenu}
-                            className="flex items-center gap-3 p-3 rounded-xl hover:bg-secondary-50 font-bold text-secondary-700"
-                        >
-                            <Bell size={20} />
-                            Notifications
-                        </Link>
-                        <Link
-                            to={profileTo}
-                            onClick={closeMenu}
-                            className="flex items-center gap-3 p-3 rounded-xl hover:bg-secondary-50 font-bold text-secondary-700"
-                        >
-                            <User size={20} />
-                            Profile
-                        </Link>
+                        {mobileNavLinks.map(({ label, to, Icon }) => (
+                            <Link key={to} to={to} onClick={closeMenu} className={mobileNavLinkClassName}>
+                                <Icon size={20} />
+                                {label}
+                            </Link>
+                        ))}
                         <button
                             onClick={handleLogout}
                             className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 text-red-600 font-bold"
