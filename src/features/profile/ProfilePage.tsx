@@ -79,7 +79,7 @@ export const ProfilePage = () => {
                         <div className="h-0.5 flex-1 bg-secondary-200/50 mx-4 rounded-full" />
                     </div>
 
-	                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         {userPosts.map((post: Post) => (
                             <PostCard key={post.id} post={post} />
                         ))}
